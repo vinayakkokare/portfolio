@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinayak Kokare | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07111f;
+            --surface: #0d1b2e;
+            --surface-light: #13263d;
+            --text: #f8fbff;
+            --muted: #a9b8cc;
+            --line: rgba(255, 255, 255, 0.12);
+            --accent: #ff8a2a;
+            --accent-soft: rgba(255, 138, 42, 0.16);
+            --cyan: #39c5cf;
+            --green: #7bd88f;
+            --shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 18% 12%, rgba(57, 197, 207, 0.18), transparent 28rem),
+                radial-gradient(circle at 86% 2%, rgba(255, 138, 42, 0.14), transparent 24rem),
+                var(--bg);
+            color: var(--text);
+            font-family: "Inter", sans-serif;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, calc(100% - 40px));
+            margin: 0 auto;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--line);
+            background: rgba(7, 17, 31, 0.86);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 74px;
+            gap: 24px;
+        }
+
+        .brand {
+            font-family: "Poppins", sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0;
+        }
+
+        .brand span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            list-style: none;
+            color: var(--muted);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            transition: color 180ms ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .hero {
+            display: grid;  
+            grid-template-columns: minmax(0, 1fr) minmax(340px, 0.85fr);
+            align-items: center;
+            gap: 5px;
+            padding: 36px 0 70px;
+        }
+
+        .hero > div:first-child {
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--green);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 34px;
+            height: 2px;
+            background: var(--green);
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: "Poppins", sans-serif;
+            line-height: 1.15;
+            letter-spacing: 0;
+        }
+
+        h1 {
+            max-width: 760px;
+            font-size: clamp(2.5rem, 4.8vw, 4.6rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .highlight,
+        #element {
+            color: var(--accent);
+        }
+
+        .role-line {
+            position: relative;
+            min-height: 50px;
+            max-width: 100%;
+            margin-bottom: 20px;
+            color: var(--text);
+            font-family: "Poppins", sans-serif;
+            font-size: clamp(1.8rem, 2.55vw, 2.85rem);
+            font-weight: 800;
+            line-height: 1.15;
+            overflow-wrap: normal;
+            white-space: nowrap;
+        }
+
+        .role-line::after {
+            content: "I am a Software Engineer";
+            display: block;
+            height: 0;
+            overflow: hidden;
+            visibility: hidden;
+        }
+
+        #element {
+            display: inline;
+            min-width: 0;
+            vertical-align: baseline;
+            white-space: nowrap;
+        }
+
+        .typed-cursor {
+            display: inline;
+            color: var(--accent);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        .hero-copy {
+            max-width: 650px;
+            color: var(--muted);
+            font-size: 1.08rem;
+            margin-bottom: 30px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 34px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 18px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--text);
+            font-weight: 700;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .btn.primary {
+            border-color: transparent;
+            background: var(--accent);
+            color: #1b0e04;
+        }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(220px, 240px));
+            justify-content: start;
+            gap: 14px;
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--text);
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            min-height: 520px;
+            max-width: 600px;
+            justify-self: end;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: linear-gradient(145deg, rgba(19, 38, 61, 0.92), rgba(9, 19, 34, 0.92));
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 520px;
+            object-fit: contain;
+            padding: 32px;
+        }
+
+        .visual-caption {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: center;
+            border-top: 1px solid var(--line);
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .visual-caption span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 18px rgba(123, 216, 143, 0.8);
+        }
+
+        section {
+            padding: 68px 0;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.9rem, 4vw, 3rem);
+        }
+
+        .section-heading p {
+            max-width: 520px;
+            color: var(--muted);
+        }
+
+        .about-grid,
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
+        }
+
+        .panel,
+        .project-card,
+        .contact-card {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(13, 27, 46, 0.78);
+            padding: 24px;
+        }
+
+        .panel.large {
+            grid-column: span 2;
+        }
+
+        .panel p,
+        .project-card p,
+        .contact-card p {
+            color: var(--muted);
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .chip {
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #d8e5f5;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .project-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .project-card .stack {
+            color: var(--cyan);
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .project-card ul {
+            display: grid;
+            gap: 10px;
+            color: var(--muted);
+            padding-left: 18px;
+        }
+
+        .timeline {
+            display: grid;
+            gap: 16px;
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            gap: 20px;
+            border-left: 2px solid var(--accent);
+            padding: 4px 0 4px 20px;
+        }
+
+        .timeline-item time {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        .contact-card strong {
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            padding: 24px 0;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .nav-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding: 16px 0;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 12px 18px;
+            }
+
+            .hero,
+            .about-grid,
+            .projects-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-visual {
+                justify-self: stretch;
+                max-width: 100%;
+            }
+
+            .panel.large {
+                grid-column: auto;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .container {
+                width: min(100% - 28px, 1120px);
+            }
+
+            .hero {
+                padding-top: 28px;
+            }
+
+            .role-line {
+                min-height: 84px;
+                white-space: normal;
+            }
+
+            .role-line::after {
+                content: none;
+            }
+
+            #element {
+                display: block;
+                min-width: 0;
+                white-space: normal;
+            }
+
+            .hero-visual,
+            .hero-visual img {
+                min-height: 300px;
+                height: 300px;
+            }
+
+            .quick-stats {
+                grid-template-columns: minmax(0, 320px);
+                justify-content: center;
+            }
+
+            .timeline-item {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="navbar">
+        <nav class="container nav-inner" aria-label="Primary navigation">
+            <a href="#home" class="brand">Vinayak's Portfolio<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="container hero">
+            <div>
+                <p class="eyebrow">Computer Science Graduate</p>
+                <h1>Hi, I am <span class="highlight">Vinayak Kokare</span></h1>
+                <div class="role-line">I am a <span id="element">Software Engineer</span></div>
+                <p class="hero-copy">
+                    I build backend systems and database-driven applications using Python, Flask, SQL, and clean
+                    problem-solving fundamentals for real-world software.
+                </p>
+                <div class="actions">
+                    <a class="btn primary" href="#projects">View Projects</a>
+                    <a class="btn secondary" href="Vinayak_Kokare_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+                    <a class="btn secondary" href="mailto:vinayak.kokare.cs@gmail.com">Email Me</a>
+                </div>
+                <div class="quick-stats" aria-label="Portfolio highlights">
+                    <div class="stat">
+                        <strong>9.07</strong>
+                        <span>B.Sc. CS CGPA</span>
+                    </div>
+                    <div class="stat">
+                        <strong>2</strong>
+                        <span>Featured Projects</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <img src="SDE.png" alt="Software engineer illustration">
+                <div class="visual-caption">
+                    <div>
+                        <strong>Open to Software Engineering roles</strong><br>
+                        
+                    </div>
+                    <span class="status-dot" aria-hidden="true"></span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="about">
+            <div class="section-heading">
+                <h2>About Me</h2>
+                <p>Focused on writing useful software, understanding systems clearly, and improving through real projects.</p>
+            </div>
+            <div class="about-grid">
+                <article class="panel large">
+                    <h3>Profile</h3>
+                    <p>
+                        I am a Computer Science graduate from Navi Mumbai with strong skills in Python, SQL, Flask,
+                        PostgreSQL, and backend development. I enjoy building secure role-based systems, working with
+                        structured data, and turning practical requirements into reliable software.
+                    </p>
+                </article>
+                <article class="panel">
+                    <h3>Core Strengths</h3>
+                    <p>Object-Oriented Programming, SDLC, problem solving, logical thinking, teamwork, and fast learning.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="container" id="experience">
+            <div class="section-heading">
+                <h2>Experience</h2>
+                <p>Hands-on internship work focused on Python automation, SQL-based analysis, and forensic investigation workflows.</p>
+            </div>
+            <div class="panel timeline">
+                <div class="timeline-item">
+                    <time>Jan 2026 - Feb 2026</time>
+                    <div>
+                        <h3>Digital Forensics Intern</h3>
+                        <p>Lab Systems India Pvt. Ltd.</p>
+                        <p>Automated log parsing for Linux forensic evidence, processed 5,000+ event records using Python and SQL, and validated file integrity with hash comparison scripts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="skills">
+            <div class="section-heading">
+                <h2>Technical Skills</h2>
+                <p>A practical stack centered on Python backend work, REST APIs, databases, image-processing libraries, and cloud basics.</p>
+            </div>
+            <div class="panel">
+                <div class="skills">
+                    <span class="chip">Python</span>
+                    <span class="chip">Java</span>
+                    <span class="chip">Flask</span>
+                    <span class="chip">REST APIs</span>
+                    <span class="chip">MySQL</span>
+                    <span class="chip">PostgreSQL</span>
+                    <span class="chip">OpenCV</span>
+                    <span class="chip">NumPy</span>
+                    <span class="chip">Pandas</span>
+                    <span class="chip">HTML</span>
+                    <span class="chip">CSS</span>
+                    <span class="chip">JavaScript</span>
+                    <span class="chip">Git & GitHub</span>
+                    <span class="chip">Ubuntu Linux</span>
+                    <span class="chip">AWS EC2</span>
+                    <span class="chip">AWS S3</span>
+                    <span class="chip">AWS IAM</span>
+                    <span class="chip">Digital Forensics</span>
+                    <span class="chip">Data Structures</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="projects">
+            <div class="section-heading">
+                <h2>Projects</h2>
+                <p>Resume-based work focused on secure access, backend logic, database handling, and real-time automation.</p>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card">
+                    <h3>AI Face Recognition Attendance System</h3>
+                    <p class="stack">Python | Flask | OpenCV | CNN</p>
+                    <ul>
+                        <li>Built a real-time automated attendance system using face recognition and deep learning.</li>
+                        <li>Created role-based dashboards for Admin, Teacher, and Student workflows.</li>
+                        <li>Used face encoding and recognition to improve accuracy and reduce proxy attendance.</li>
+                    </ul>
+                </article>
+                <article class="project-card">
+                    <h3>Ration Distribution Management System</h3>
+                    <p class="stack">Java | Swing | MySQL | JDBC</p>
+                    <ul>
+                        <li>Designed a desktop ration distribution system with public user and distributor access.</li>
+                        <li>Integrated MySQL with JDBC for CRUD operations and secure data handling.</li>
+                        <li>Developed dashboards for stock, allocation history, and transaction records.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="container" id="education">
+            <div class="section-heading">
+                <h2>Education & Certifications</h2>
+                <p>Academic foundation supported by certificates in Python, MySQL, Java, and front-end web development.</p>
+            </div>
+            <div class="panel timeline">
+                <div class="timeline-item">
+                    <time>Jun 2023 - Mar 2026</time>
+                    <div>
+                        <h3>B.Sc. Computer Science</h3>
+                        <p>K.B.P College, Vashi | CGPA: 9.07</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <time>Jun 2022 - Mar 2023</time>
+                    <div>
+                        <h3>HSC</h3>
+                        <p>Ruia College, Matunga, Mumbai | Percentage: 53.60%</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <time>Jun 2020 - Mar 2021</time>
+                    <div>
+                        <h3>SSC</h3>
+                        <p>IES Navi Mumbai High School, Vashi | Percentage: 88.80%</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <time>Certificates</time>
+                    <div>
+                        <h3>Additional Learning</h3>
+                        <p>Python Fundamentals, MySQL In Detail, Java Programming, and Front-End Web Development.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="contact">
+            <div class="section-heading">
+                <h2>Contact</h2>
+                <p>Available for software engineering roles, backend development opportunities, and technical collaboration.</p>
+            </div>
+            <div class="contact-grid">
+                <a class="contact-card" href="mailto:vinayak.kokare.cs@gmail.com">
+                    <strong>Email</strong>
+                    <p>vinayak.kokare.cs@gmail.com</p>
+                </a>
+                <a class="contact-card" href="tel:+918591850194">
+                    <strong>Phone</strong>
+                    <p>+91 85918 50194</p>
+                </a>
+                <div class="contact-card">
+                    <strong>Location</strong>
+                    <p>Navi Mumbai, India</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Vinayak's Portfolio</p>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var typed = new Typed("#element", {
+                strings: ["Software Engineer", "Backend Developer", "Python Developer"],
+                typeSpeed: 70,
+                backSpeed: 35,
+                backDelay: 2000,
+                loop: true
+            });
+        });
+    </script>
+</body>
+
+</html>
